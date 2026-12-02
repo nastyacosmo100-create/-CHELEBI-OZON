@@ -1,8 +1,3 @@
-<!doctype html>
-<html lang="ru">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Дашборд Chelebi Ozon</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -94,9 +89,6 @@ ul.plain b{color:var(--fg);font-weight:600}
 .tabpanel{display:flex;flex-direction:column;gap:34px;min-width:0}
 </style>
 
-
-</head>
-<body>
 <div class="wrap">
 <header>
   <h1>Chelebi Textile · Ozon</h1>
@@ -204,6 +196,26 @@ ul.plain b{color:var(--fg);font-weight:600}
   <div class="grid2">
     <div class="panel"><h3>Расход на рекламу за день, тыс. ₽</h3><p class="cap">Оплата за клик, оплата за заказ и медийная реклама вместе</p><div class="cv s" style="height:210px"><canvas id="cSpend" role="img" aria-label="Расход на рекламу"></canvas></div></div>
     <div class="panel"><h3>Расход на рекламу на 1 заказанную штуку, ₽</h3><p class="cap">Расход за день / заказано шт за день</p><div class="cv s" style="height:210px"><canvas id="cUnit" role="img" aria-label="Расход на единицу"></canvas></div></div>
+  </div>
+</section>
+
+<section class="section" id="promo">
+  <div><h2>Продвижение: 1 ноября – 1 декабря</h2>
+  <p class="hint">Выгрузка Ozon «Аналитика → продвижение» за 01.11–01.12, только свои модели: 22 артикула другого менеджера исключены. Медийной рекламы в выгрузке нет. ДРР здесь считается как расход к продажам с заказов модели из рекламы. По дням выгрузка не разбита, период один.</p></div>
+  <div class="kpis" id="aKpis"></div>
+  <div class="tablewrap"><table id="tAdFmt"></table></div>
+  <div class="grid2">
+    <div class="panel"><h3>Расход по моделям, тыс. ₽</h3><p class="cap">14 моделей, <span id="aTopShare"></span> расхода. Оплата за клик и оплата за заказ.</p><div class="cv d" style="height:380px"><canvas id="cAdSp" role="img" aria-label="Расход на продвижение по моделям"></canvas></div></div>
+    <div class="panel"><h3>ДРР по моделям: клик против оплаты за заказ</h3><p class="cap">Первые 10 моделей по расходу. Оплата за заказ у большинства в 3–10 раз дороже.</p><div class="cv d" style="height:380px"><canvas id="cAdDrr" role="img" aria-label="ДРР по моделям, клик и оплата за заказ"></canvas></div></div>
+  </div>
+  <div class="panel"><h3>Топ моделей по расходу</h3><p class="cap">Остатки: доля размеров без наличия по воронке за 27–29 ноября.</p><div class="tablewrap" style="border:0"><table id="tAdTop"></table></div></div>
+  <div><h2 style="font-size:18px">Что сделать с продвижением</h2></div>
+  <div class="panel"><h3 id="aStopH"></h3><p class="cap">Кампании за клик, где расход от 30 тыс. ₽, а ДРР от 40%. Отключить или переделать.</p><div class="tablewrap" style="border:0"><table id="tAdStop"></table></div></div>
+  <div class="panel"><h3 id="aRaiseH"></h3><p class="cap">Кампании за клик, где ДРР до 6% и остатки позволяют расти. Ставку поднимать шагами по 10–15%, смотреть 3 дня.</p><div class="tablewrap" style="border:0"><table id="tAdRaise"></table></div><p class="hint" id="aBlocked" style="margin-top:8px"></p></div>
+  <div class="panel"><h3 id="aPpoH"></h3><p class="cap">Модели, где оплата за заказ даёт ДРР от 40% при расходе от 30 тыс. ₽. Часть этих заказов пришла бы и без рекламы, поэтому ставку снижать или отключать на 3–5 дней и смотреть заказы.</p><div class="tablewrap" style="border:0"><table id="tAdPpo"></table></div></div>
+  <div class="two">
+    <div class="panel"><h3>Сменить оффер или карточку</h3><p class="cap" id="aOfferCap"></p><div class="tablewrap" style="border:0"><table id="tAdOffer"></table></div></div>
+    <div class="panel"><h3 id="aPauseH"></h3><p class="cap">Нет 70% размеров и больше. До поставки рекламу ставить на паузу или снижать ставку.</p><div class="tablewrap" style="border:0"><table id="tAdPause"></table></div></div>
   </div>
 </section>
 
@@ -391,6 +403,7 @@ const OC=D.octd;
   fn.map((x,i)=>{const y=fo[i];return `<tr><td>${x[0]}</td><td>${y[1]?f1(y[1]/1e6):'—'}</td><td>${f1(x[1]/1e6)}</td><td>${y[2]?f1(y[2]/1e6):'—'}</td><td>${f1(x[2]/1e6)}</td><td>${y[2]?pct(y[1]/y[2]):'—'}</td><td>${pct(x[1]/x[2])}</td></tr>`}).join('')+'</tbody>';
 })();
 
+const AD={"spend_all":20657309.484311,"spend_own":13162529.002905998,"spend_other":7494780.481404999,"own":{"spend":13162529.0,"osales":100504882.97,"drr_m":13.1,"ctr":3.51,"cpc":5.72,"cartconv":12.2,"cost_cart":46.87,"imp":65516458.0,"clk":2301244.0,"cart":280828.0,"opcs":95089.0},"formats":[{"name":"Оплата за заказ","spend":6040557.0,"osales":19510415.0,"drr":31.0,"drr_d":123.8,"opcs":18968.0,"cost_pc":318.0,"ctr":null,"cpc":null,"cartconv":null,"cost_cart":null,"imp":0.0,"clk":0.0,"cart":0.0},{"name":"Клик · Поиск","spend":1762211.0,"osales":14903268.0,"drr":11.8,"drr_d":48.0,"opcs":15593.0,"cost_pc":113.0,"ctr":4.6,"cpc":5.5,"cartconv":14.4,"cost_cart":38.0,"imp":6905234.0,"clk":319014.0,"cart":45905.0},{"name":"Клик · Поиск и рекомендации","spend":5359761.0,"osales":66091200.0,"drr":8.1,"drr_d":33.0,"opcs":60528.0,"cost_pc":89.0,"ctr":3.4,"cpc":2.7,"cartconv":11.9,"cost_cart":23.0,"imp":58611224.0,"clk":1982230.0,"cart":234923.0},{"name":"Клик · всего","spend":7121972.0,"osales":80994468.0,"drr":8.8,"drr_d":35.7,"opcs":76121.0,"cost_pc":94.0,"ctr":3.5,"cpc":3.1,"cartconv":12.2,"cost_cart":25.0,"imp":65516458.0,"clk":2301244.0,"cart":280828.0},{"name":"Всего","spend":13162529.0,"osales":100504883.0,"drr":13.1,"drr_d":53.0,"opcs":95089.0,"cost_pc":138.0,"ctr":3.5,"cpc":5.7,"cartconv":12.2,"cost_cart":47.0,"imp":65516458.0,"clk":2301244.0,"cart":280828.0}],"top":[{"model":"1451","cat":"Водолазка","spend":3082022.0,"share":23.4,"osales":21157473.0,"drr":14.6,"click_drr":3.7,"ppo_spend":2652527.0,"ppo_drr":28.0,"ctr":4.1,"cpc":1.75,"cartconv":14.3,"zero":0.52},{"model":"051","cat":"Лонгслив","spend":1553496.0,"share":11.8,"osales":12444590.0,"drr":12.5,"click_drr":7.0,"ppo_spend":814660.0,"ppo_drr":42.3,"ctr":2.7,"cpc":3.25,"cartconv":15.0,"zero":0.36},{"model":"035","cat":"Джемпер","spend":1403520.0,"share":10.7,"osales":11457235.0,"drr":12.3,"click_drr":10.3,"ppo_spend":576973.0,"ppo_drr":16.9,"ctr":2.2,"cpc":3.65,"cartconv":11.2,"zero":0.35},{"model":"7011","cat":"Водолазка","spend":831074.0,"share":6.3,"osales":5536025.0,"drr":15.0,"click_drr":12.9,"ppo_spend":171675.0,"ppo_drr":39.7,"ctr":2.5,"cpc":8.46,"cartconv":24.3,"zero":0.45},{"model":"1453","cat":"Водолазка","spend":758280.0,"share":5.8,"osales":5131986.0,"drr":14.8,"click_drr":7.5,"ppo_spend":420904.0,"ppo_drr":66.5,"ctr":3.5,"cpc":2.03,"cartconv":13.7,"zero":0.32},{"model":"3012","cat":"Брюки","spend":404486.0,"share":3.1,"osales":5302329.0,"drr":7.6,"click_drr":4.4,"ppo_spend":182268.0,"ppo_drr":59.7,"ctr":3.9,"cpc":2.43,"cartconv":14.0,"zero":0.3},{"model":"1126009","cat":"Брюки","spend":359886.0,"share":2.7,"osales":1874762.0,"drr":19.2,"click_drr":11.4,"ppo_spend":190753.0,"ppo_drr":48.0,"ctr":7.0,"cpc":2.51,"cartconv":6.5,"zero":0.0},{"model":"3005","cat":"Брюки","spend":342888.0,"share":2.6,"osales":4910384.0,"drr":7.0,"click_drr":3.2,"ppo_spend":204955.0,"ppo_drr":32.9,"ctr":4.6,"cpc":1.64,"cartconv":11.1,"zero":0.0},{"model":"1226002","cat":"Брюки","spend":336318.0,"share":2.6,"osales":3791007.0,"drr":8.9,"click_drr":4.9,"ppo_spend":160672.0,"ppo_drr":67.5,"ctr":5.9,"cpc":4.24,"cartconv":14.7,"zero":0.04},{"model":"1463","cat":"Водолазка","spend":328468.0,"share":2.5,"osales":2879634.0,"drr":11.4,"click_drr":10.1,"ppo_spend":44661.0,"ppo_drr":73.5,"ctr":2.8,"cpc":2.57,"cartconv":13.0,"zero":0.45},{"model":"1120002","cat":"Водолазка","spend":277307.0,"share":2.1,"osales":1576941.0,"drr":17.6,"click_drr":17.5,"ppo_spend":1272.0,"ppo_drr":null,"ctr":4.4,"cpc":2.9,"cartconv":6.9,"zero":0.0},{"model":"2336","cat":"Лонгслив","spend":261606.0,"share":2.0,"osales":2827110.0,"drr":9.3,"click_drr":7.0,"ppo_spend":83280.0,"ppo_drr":31.7,"ctr":4.4,"cpc":2.09,"cartconv":11.4,"zero":0.0},{"model":"1114007","cat":"Лонгслив","spend":213809.0,"share":1.6,"osales":1156806.0,"drr":18.5,"click_drr":14.9,"ppo_spend":89126.0,"ppo_drr":28.0,"ctr":3.0,"cpc":2.73,"cartconv":9.7,"zero":0.0},{"model":"1602","cat":"Водолазка","spend":207798.0,"share":1.6,"osales":2275175.0,"drr":9.1,"click_drr":7.9,"ppo_spend":89408.0,"ppo_drr":11.6,"ctr":4.9,"cpc":4.81,"cartconv":11.5,"zero":0.51}],"top_share":78.7,"stop":[{"camp":37114711,"model":"1414001","cat":"Лонгслив","place":"Поиск","spend":82764.0,"osales":95754.0,"drr":86.4,"cpc":13.89,"ctr":2.9,"cartconv":6.4,"zero":0.6,"cover":156.2},{"camp":50979268,"model":"1126009","cat":"Брюки","place":"Поиск","spend":64235.0,"osales":67541.0,"drr":95.1,"cpc":5.46,"ctr":7.5,"cartconv":4.2,"zero":0.0,"cover":15.7},{"camp":49640587,"model":"1114008","cat":"Лонгслив","place":"Поиск и рекомендации","spend":57683.0,"osales":87389.0,"drr":66.0,"cpc":6.03,"ctr":3.4,"cartconv":6.7,"zero":0.0,"cover":28.1},{"camp":52524591,"model":"1136001","cat":"Бомбер","place":"Поиск","spend":50475.0,"osales":4800.0,"drr":1051.6,"cpc":11.55,"ctr":4.0,"cartconv":1.8,"zero":0.17,"cover":46.6},{"camp":41824345,"model":"1126005","cat":"Брюки","place":"Поиск и рекомендации","spend":44993.0,"osales":108262.0,"drr":41.6,"cpc":2.98,"ctr":4.9,"cartconv":3.6,"zero":0.22,"cover":27.5},{"camp":51899650,"model":"1126006","cat":"Брюки","place":"Поиск","spend":43063.0,"osales":25608.0,"drr":168.2,"cpc":12.65,"ctr":3.2,"cartconv":6.4,"zero":0.5,"cover":11.9},{"camp":52252738,"model":"7018","cat":"Водолазка","place":"Поиск и рекомендации","spend":39951.0,"osales":57565.0,"drr":69.4,"cpc":12.24,"ctr":4.3,"cartconv":16.3,"zero":0.89,"cover":5.3},{"camp":52584909,"model":"1115004","cat":"Джемпер","place":"Поиск","spend":37461.0,"osales":15430.0,"drr":242.8,"cpc":16.29,"ctr":2.8,"cartconv":5.2,"zero":0.16,"cover":20.1},{"camp":52586615,"model":"1125001","cat":"Легинсы","place":"Поиск","spend":34822.0,"osales":43453.0,"drr":80.1,"cpc":6.13,"ctr":7.2,"cartconv":11.0,"zero":0.0,"cover":10.7},{"camp":52586405,"model":"1219003","cat":"Кофта","place":"Поиск","spend":32346.0,"osales":72609.0,"drr":44.5,"cpc":19.54,"ctr":3.3,"cartconv":11.5,"zero":0.0,"cover":26.3}],"stop_sum":487793.0,"stop_osales":578412.0,"raise_":[{"camp":42743791,"model":"3012","cat":"Брюки","place":"Поиск и рекомендации","spend":107232.0,"osales":3287991.0,"drr":3.3,"cpc":2.12,"ctr":3.6,"cartconv":13.8,"zero":0.3,"cover":36.9},{"camp":44998752,"model":"1226002","cat":"Брюки","place":"Поиск и рекомендации","spend":102843.0,"osales":2498672.0,"drr":4.1,"cpc":3.6,"ctr":6.4,"cartconv":14.4,"zero":0.04,"cover":10.0},{"camp":44459389,"model":"3005","cat":"Брюки","place":"Поиск и рекомендации","spend":70878.0,"osales":2362232.0,"drr":3.0,"cpc":1.71,"ctr":3.9,"cartconv":11.6,"zero":0.0,"cover":16.5},{"camp":41298728,"model":"1115004","cat":"Джемпер","place":"Поиск и рекомендации","spend":100853.0,"osales":1900562.0,"drr":5.3,"cpc":1.66,"ctr":5.7,"cartconv":7.8,"zero":0.16,"cover":20.1},{"camp":45789584,"model":"3005","cat":"Брюки","place":"Поиск и рекомендации","spend":44268.0,"osales":1441926.0,"drr":3.1,"cpc":1.22,"ctr":5.8,"cartconv":10.1,"zero":0.0,"cover":16.5},{"camp":45789658,"model":"1453","cat":"Водолазка","place":"Поиск","spend":52712.0,"osales":1313861.0,"drr":4.0,"cpc":1.95,"ctr":5.8,"cartconv":17.3,"zero":0.32,"cover":9.5}],"raise_sum":478786.0,"raise_osales":12805245.0,"blocked":[{"camp":46866815,"model":"1451","cat":"Водолазка","place":"Поиск и рекомендации","spend":152448.0,"osales":5147191.0,"drr":3.0,"cpc":1.43,"ctr":4.2,"cartconv":15.2,"zero":0.52,"cover":15.7},{"camp":33493735,"model":"051","cat":"Лонгслив","place":"Поиск и рекомендации","spend":164737.0,"osales":4474513.0,"drr":3.7,"cpc":1.85,"ctr":2.8,"cartconv":14.1,"zero":0.36,"cover":19.9},{"camp":43150925,"model":"1451","cat":"Водолазка","place":"Поиск и рекомендации","spend":156332.0,"osales":3453507.0,"drr":4.5,"cpc":2.37,"ctr":3.9,"cartconv":13.9,"zero":0.52,"cover":15.7},{"camp":43150984,"model":"1451","cat":"Водолазка","place":"Поиск и рекомендации","spend":56834.0,"osales":1623182.0,"drr":3.5,"cpc":1.29,"ctr":6.1,"cartconv":13.5,"zero":0.52,"cover":15.7}],"ppo_hi":[{"model":"051","cat":"Лонгслив","spend":814660.0,"osales":1925897.0,"drr":42.3,"click_drr":7.0,"zero":0.36},{"model":"1453","cat":"Водолазка","spend":420904.0,"osales":633110.0,"drr":66.5,"click_drr":7.5,"zero":0.32},{"model":"1126009","cat":"Брюки","spend":190753.0,"osales":397344.0,"drr":48.0,"click_drr":11.4,"zero":0.0},{"model":"3012","cat":"Брюки","spend":182268.0,"osales":305556.0,"drr":59.7,"click_drr":4.4,"zero":0.3},{"model":"1226002","cat":"Брюки","spend":160672.0,"osales":237950.0,"drr":67.5,"click_drr":4.9,"zero":0.04},{"model":"1517","cat":"Футболка","spend":64474.0,"osales":101900.0,"drr":63.3,"click_drr":3.9,"zero":0.48},{"model":"1125001","cat":"Легинсы","spend":61564.0,"osales":103640.0,"drr":59.4,"click_drr":14.4,"zero":0.0},{"model":"308","cat":"Майка","spend":60352.0,"osales":42805.0,"drr":141.0,"click_drr":23.4,"zero":0.81},{"model":"313","cat":"Майка","spend":46706.0,"osales":75650.0,"drr":61.7,"click_drr":7.6,"zero":0.72},{"model":"319C","cat":"Майка","spend":45362.0,"osales":42648.0,"drr":106.4,"click_drr":10.6,"zero":0.76},{"model":"1463","cat":"Водолазка","spend":44661.0,"osales":60781.0,"drr":73.5,"click_drr":10.1,"zero":0.45}],"ppo_hi_sum":2092376.0,"ppo_hi_osales":3927281.0,"ppo_total":6040557.0,"offer":[{"model":"1126009","cat":"Брюки","spend":359886.0,"ctr":7.0,"cartconv":6.5,"cost_cart":83.0,"drr":19.2,"clk":67363.0},{"model":"1120002","cat":"Водолазка","spend":277307.0,"ctr":4.4,"cartconv":6.9,"cost_cart":42.0,"drr":17.6,"clk":95171.0},{"model":"1126004","cat":"Брюки","spend":100956.0,"ctr":4.5,"cartconv":5.7,"cost_cart":42.0,"drr":11.4,"clk":41984.0},{"model":"1119001","cat":"Зип","spend":72468.0,"ctr":4.5,"cartconv":4.5,"cost_cart":94.0,"drr":25.9,"clk":17206.0},{"model":"1126014","cat":"Брюки","spend":53513.0,"ctr":7.8,"cartconv":6.3,"cost_cart":69.0,"drr":37.3,"clk":12338.0}],"med_cost_cart":45.0,"stockpause":[{"model":"308","cat":"Майка","spend":193247.0,"drr":31.7,"zero":0.81,"cover":51.5},{"model":"319C","cat":"Майка","spend":148957.0,"drr":14.6,"zero":0.76,"cover":15.2},{"model":"7018","cat":"Водолазка","spend":116655.0,"drr":60.8,"zero":0.89,"cover":5.3},{"model":"313","cat":"Майка","spend":113518.0,"drr":11.9,"zero":0.72,"cover":34.5},{"model":"311","cat":"Майка","spend":91262.0,"drr":15.8,"zero":0.7,"cover":10.0},{"model":"063","cat":"Футболка","spend":56384.0,"drr":16.1,"zero":0.86,"cover":43.3},{"model":"7201","cat":"Брюки","spend":42870.0,"drr":59.2,"zero":0.77,"cover":222.0}],"stock_sum":762894.0};
 /* ---------- Structure ---------- */
 const adT=sum(D.adrev), spT=sum(D.spend);
 const sw=(c)=>`<span class="sw" style="background:var(${c})"></span>`;
@@ -446,6 +459,46 @@ chips.addEventListener('click',e=>{const b=e.target.closest('.chip'); if(!b) ret
 sel.addEventListener('change',()=>{fCat=sel.value; showAll=false; tableRows();});
 more.addEventListener('click',()=>{showAll=!showAll; tableRows();});
 tableRows();
+
+/* ---------- Promotion ---------- */
+(function(){
+ const k=AD.own, fm=AD.formats, M=v=>f1(v/1e6), T=v=>f0(v/1e3), pc=v=>v==null?'—':f1(v)+'%', dash='—';
+ const ppo=fm[0], clk=fm[3];
+ document.getElementById('aKpis').innerHTML=[
+  ['Расход на продвижение',M(k.spend)+' млн','Свои модели. Ещё '+M(AD.spend_other)+' млн приходится на исключённые артикулы'],
+  ['Заказы с рекламы',M(k.osales)+' млн','Продажи с заказов модели из рекламы'],
+  ['ДРР',pc(k.drr_m),'Клик '+pc(clk.drr)+', оплата за заказ '+pc(ppo.drr)],
+  ['Оплата за заказ',pct(ppo.spend/k.spend,0),'Доля расхода. Приносит '+pct(ppo.osales/k.osales,0)+' рекламных заказов'],
+  ['Клик: CTR и цена клика',pc(clk.ctr)+', '+f1(clk.cpc)+' ₽','Показов '+f1(clk.imp/1e6)+' млн, кликов '+f0(clk.clk/1e3)+' тыс.'],
+  ['Корзина с клика',pc(clk.cartconv),'Расход на одну корзину '+f0(clk.cost_cart)+' ₽']
+ ].map(x=>`<div class="kpi"><div class="l">${x[0]}</div><div class="v">${x[1]}</div><div class="d">${x[2]}</div></div>`).join('');
+ document.getElementById('tAdFmt').innerHTML='<thead><tr><th style="text-align:left">Формат</th><th>Расход, млн ₽</th><th>Заказы с рекламы, млн ₽</th><th>ДРР</th><th>Заказано, шт</th><th>Расход на шт, ₽</th><th>CTR</th><th>Цена клика, ₽</th><th>Корзина с клика</th><th>Расход на корзину, ₽</th></tr></thead><tbody>'+
+  fm.map((x,i)=>{const c=x.ctr!=null&&i!==4; const tot=i===4;
+   return `<tr${tot?' style="font-weight:600"':''}><td style="text-align:left">${x.name}</td><td>${M(x.spend)}</td><td>${M(x.osales)}</td><td>${pc(x.drr)}</td><td>${f0(x.opcs)}</td><td>${f0(x.cost_pc)}</td><td>${c?pc(x.ctr):dash}</td><td>${c?f1(x.cpc):dash}</td><td>${c?pc(x.cartconv):dash}</td><td>${c?f0(x.cost_cart):dash}</td></tr>`}).join('')+'</tbody>';
+ document.getElementById('aTopShare').textContent=f0(AD.top_share)+'%';
+ const zc=z=>z==null?dash:(z>=0.4?`<span class="down">${f0(z*100)}%</span>`:f0(z*100)+'%');
+ document.getElementById('tAdTop').innerHTML='<thead><tr><th style="text-align:left">Модель</th><th style="text-align:left">Категория</th><th>Расход, тыс. ₽</th><th>Доля</th><th>ДРР</th><th>ДРР клик</th><th>ДРР оплата за заказ</th><th>CTR</th><th>Цена клика, ₽</th><th>Корзина с клика</th><th>Нет размеров</th></tr></thead><tbody>'+
+  AD.top.map(x=>`<tr><td style="text-align:left">${x.model}</td><td style="text-align:left">${x.cat||dash}</td><td>${T(x.spend)}</td><td>${f1(x.share)}%</td><td>${pc(x.drr)}</td><td>${pc(x.click_drr)}</td><td>${pc(x.ppo_drr)}</td><td>${pc(x.ctr)}</td><td>${x.cpc!=null?f1(x.cpc):dash}</td><td>${pc(x.cartconv)}</td><td>${zc(x.zero)}</td></tr>`).join('')+'</tbody>';
+ const note={'7018':'пауза, нет 89% размеров','1136001':'заказов на 4,8 тыс. ₽','1219003':'есть кампания 50481858, ДРР 4,9%','1115004':'есть кампания 41298728, ДРР 5,3%','1414001':'клик 13,9 ₽, корзина 6,4%','1126006':'клик 12,7 ₽','1126009':'есть кампания 45791877, ДРР 9,8%','1125001':'оплата за заказ тоже даёт ДРР 59%'};
+ const place=p=>p==='Поиск'?'Поиск':'Поиск и рек.';
+ document.getElementById('aStopH').textContent='Остановить: '+AD.stop.length+' кампаний, '+T(AD.stop_sum)+' тыс. ₽ расхода';
+ document.getElementById('tAdStop').innerHTML='<thead><tr><th style="text-align:left">Кампания</th><th style="text-align:left">Модель</th><th style="text-align:left">Место</th><th>Расход, тыс. ₽</th><th>Заказы, тыс. ₽</th><th>ДРР</th><th>Цена клика, ₽</th><th>Корзина с клика</th><th style="text-align:left">Заметка</th></tr></thead><tbody>'+
+  AD.stop.map(x=>`<tr><td style="text-align:left">${x.camp}</td><td style="text-align:left">${x.model} ${x.cat||''}</td><td style="text-align:left">${place(x.place)}</td><td>${T(x.spend)}</td><td>${T(x.osales)}</td><td class="down">${f0(x.drr)}%</td><td>${f1(x.cpc)}</td><td>${pc(x.cartconv)}</td><td style="text-align:left">${note[x.model]||''}</td></tr>`).join('')+'</tbody>';
+ document.getElementById('aRaiseH').textContent='Поднять ставку: '+AD.raise_.length+' кампаний, ДРР '+pc(AD.raise_sum/AD.raise_osales*100);
+ document.getElementById('tAdRaise').innerHTML='<thead><tr><th style="text-align:left">Кампания</th><th style="text-align:left">Модель</th><th style="text-align:left">Место</th><th>Расход, тыс. ₽</th><th>Заказы, тыс. ₽</th><th>ДРР</th><th>Цена клика, ₽</th><th>CTR</th><th>Корзина с клика</th><th>Нет размеров</th><th>Запас, дней</th></tr></thead><tbody>'+
+  AD.raise_.map(x=>`<tr><td style="text-align:left">${x.camp}</td><td style="text-align:left">${x.model} ${x.cat||''}</td><td style="text-align:left">${place(x.place)}</td><td>${T(x.spend)}</td><td>${T(x.osales)}</td><td class="up">${f1(x.drr)}%</td><td>${f1(x.cpc)}</td><td>${pc(x.ctr)}</td><td>${pc(x.cartconv)}</td><td>${zc(x.zero)}</td><td>${f0(x.cover)}</td></tr>`).join('')+'</tbody>';
+ const bl={}; AD.blocked.forEach(x=>{(bl[x.model]=bl[x.model]||[]).push(x)});
+ document.getElementById('aBlocked').textContent='Низкий ДРР, но сначала поставка: '+Object.entries(bl).map(([m,a])=>m+' (ДРР '+f1(sum(a.map(x=>x.spend))/sum(a.map(x=>x.osales))*100)+'%, нет '+f0(a[0].zero*100)+'% размеров, запас '+f0(a[0].cover)+' дней)').join('; ')+'.';
+ document.getElementById('aPpoH').textContent='Оплата за заказ: снизить или отключить на '+AD.ppo_hi.length+' моделях, '+M(AD.ppo_hi_sum)+' млн ₽ расхода';
+ document.getElementById('tAdPpo').innerHTML='<thead><tr><th style="text-align:left">Модель</th><th style="text-align:left">Категория</th><th>Расход, тыс. ₽</th><th>Заказы, тыс. ₽</th><th>ДРР оплаты за заказ</th><th>ДРР клика</th><th>Нет размеров</th></tr></thead><tbody>'+
+  AD.ppo_hi.map(x=>`<tr><td style="text-align:left">${x.model}</td><td style="text-align:left">${x.cat||dash}</td><td>${T(x.spend)}</td><td>${T(x.osales)}</td><td class="down">${f0(x.drr)}%</td><td>${pc(x.click_drr)}</td><td>${zc(x.zero)}</td></tr>`).join('')+'</tbody>';
+ document.getElementById('aOfferCap').textContent='Клики есть, в корзину идут хуже. Расход на корзину по магазину в среднем '+f0(AD.med_cost_cart)+' ₽. Проверить главное фото, цену, размерную сетку.';
+ document.getElementById('tAdOffer').innerHTML='<thead><tr><th style="text-align:left">Модель</th><th>CTR</th><th>Корзина с клика</th><th>Расход на корзину, ₽</th><th>ДРР</th></tr></thead><tbody>'+
+  AD.offer.map(x=>`<tr><td style="text-align:left">${x.model} ${x.cat||''}</td><td>${pc(x.ctr)}</td><td class="down">${pc(x.cartconv)}</td><td>${f0(x.cost_cart)}</td><td>${pc(x.drr)}</td></tr>`).join('')+'</tbody>';
+ document.getElementById('aPauseH').textContent='Пауза до поставки: '+AD.stockpause.length+' моделей, '+T(AD.stock_sum)+' тыс. ₽';
+ document.getElementById('tAdPause').innerHTML='<thead><tr><th style="text-align:left">Модель</th><th>Расход, тыс. ₽</th><th>ДРР</th><th>Нет размеров</th><th>Запас, дней</th></tr></thead><tbody>'+
+  AD.stockpause.map(x=>`<tr><td style="text-align:left">${x.model} ${x.cat||''}</td><td>${T(x.spend)}</td><td>${pc(x.drr)}</td><td>${zc(x.zero)}</td><td>${f0(x.cover)}</td></tr>`).join('')+'</tbody>';
+})();
 
 /* ---------- December ---------- */
 const DC=D.dec, ND=DC.rev.length, DD=31, PLD=DC.plan, NOVF=F, TGT=NOVF*1.05;
@@ -604,6 +657,23 @@ function render(){
      options:base({plugins:{legend:{display:true,position:'bottom',labels:{color:css('--fg2'),usePointStyle:true,boxWidth:8,font:{size:11}}},tooltip:{backgroundColor:surf,titleColor:css('--fg'),bodyColor:css('--fg2'),borderColor:css('--line'),borderWidth:1,padding:10,callbacks:{label:c=>c.dataset.label+': '+mln(c.raw)+' млн ₽'}}},
        scales:{x:{grid:{display:false},ticks:{color:css('--fg2'),font:{size:10.5},maxRotation:50,minRotation:30},border:{color:css('--line')}},y:{beginAtZero:true,grid:{color:css('--grid')},ticks:{color:css('--fg2'),font:{size:11},callback:v=>v/1e6},border:{display:false}}}})});
   }
+
+  // promotion
+  { const tp=AD.top, lab=tp.map(x=>x.model);
+    const tt={backgroundColor:surf,titleColor:css('--fg'),bodyColor:css('--fg2'),borderColor:css('--line'),borderWidth:1,padding:10};
+    const legend={display:true,position:'bottom',labels:{color:css('--fg2'),usePointStyle:true,boxWidth:8,font:{size:11}}};
+    const hx=(cb,st)=>({indexAxis:'y',interaction:{mode:'index',intersect:false},plugins:{legend,tooltip:Object.assign({},tt,{callbacks:{label:cb}})},
+      scales:{x:{stacked:!!st,beginAtZero:true,grid:{color:css('--grid')},ticks:{color:css('--fg2'),font:{size:11}},border:{display:false}},y:{stacked:!!st,grid:{display:false},ticks:{color:css('--fg2'),font:{size:11}},border:{color:css('--line')}}}});
+    mk('cAdSp',{type:'bar',data:{labels:lab,datasets:[
+      {label:'Оплата за клик',data:tp.map(x=>(x.spend-x.ppo_spend)/1e3),backgroundColor:s1,borderRadius:2,barPercentage:.75,stack:'a'},
+      {label:'Оплата за заказ',data:tp.map(x=>x.ppo_spend/1e3),backgroundColor:s2,borderRadius:2,barPercentage:.75,stack:'a'}]},
+     options:base(hx(c=>c.dataset.label+': '+f0(c.raw)+' тыс. ₽',true))});
+    const t10=tp.slice(0,10);
+    mk('cAdDrr',{type:'bar',data:{labels:t10.map(x=>x.model),datasets:[
+      {label:'ДРР клик',data:t10.map(x=>x.click_drr),backgroundColor:s1,borderRadius:2,barPercentage:.8},
+      {label:'ДРР оплата за заказ',data:t10.map(x=>x.ppo_drr),backgroundColor:s2,borderRadius:2,barPercentage:.8}]},
+     options:base(hx(c=>c.raw==null?'':c.dataset.label+': '+f1(c.raw)+'%'))});
+  }
   // weeks
   const wl=D.weeks.map(w=>w[0]), wv=D.weeks.map(w=>w[1]);
   mk('cWeek',{type:'bar',data:{labels:wl,datasets:[{data:wv,backgroundColor:wv.map((_,i)=>i>=wv.length-3?s1:css('--s1-soft')),borderRadius:3,barPercentage:.7}]},
@@ -655,6 +725,3 @@ document.querySelectorAll('.tab').forEach(b=>b.addEventListener('click',()=>{ if
 window.addEventListener('hashchange',()=>showTab(tabFromHash()));
 showTab(tabFromHash());
 </script>
-
-</body>
-</html>
